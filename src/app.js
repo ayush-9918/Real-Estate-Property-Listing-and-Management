@@ -10,7 +10,7 @@ const app = express()
 app.use(express.json())
 app.use(cookieParser())
 app.use(cors({
-  origin: 'https://real-estate-property-management-app.vercel.app/', // Aapke React/Vite frontend ka actual URL
+  origin: 'https://real-estate-property-management-app.vercel.app', // Aapke React/Vite frontend ka actual URL
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'], // Jo HTTP methods aap allow karna chahte hain
   credentials: true // Agar aap frontend se cookies ya headers bhejna chahte hain
 }));
