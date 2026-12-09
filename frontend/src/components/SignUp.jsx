@@ -21,21 +21,18 @@ function SignUp() {
       const API_URL = import.meta.env.VITE_API_URL;
 
       if (!API_URL) {
-        throw new Error("API URL is not configured.");
+        throw new Error("API URL is missing. Check your .env file.");
       }
 
-      console.log("Submitting registration...");
-
-   
-
-
-const response = await axios.post(
-  `${API_URL}/api/auth/register`,
-  { username, email, password, role }
-);
-      
-
-      console.log("Server Response:", response.data);
+      const response = await axios.post(
+        `${API_URL}/api/auth/register`,
+        {
+          username,
+          email,
+          password,
+          role
+        }
+      );
 
       if (response.status === 200 || response.status === 201) {
         alert("🎉 Account created successfully!");
@@ -45,33 +42,34 @@ const response = await axios.post(
         setPassword("");
         setRole("user");
       }
+
     } catch (error) {
-      console.error(
-        "Registration Error:",
-        error.response?.data || error.message
-      );
+      console.error("Registration Error:", error);
 
       if (error.response) {
         alert(
           error.response.data?.message ||
-          "Registration failed. Please try again."
+          "Registration failed."
         );
       } else if (error.request) {
         alert(
-          "Network Error: Backend server is not responding. Check your API URL and server."
+          "Network Error: Backend server is not responding. Check your server and CORS settings."
         );
       } else {
-        alert(error.message || "Something went wrong.");
+        alert(error.message);
       }
+
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex items-center justify-center bg-gray-100 px-4 py-12 sm:px-6 lg:px-8">
-      <div className="w-full max-w-md space-y-6 rounded-2xl bg-white p-8 shadow-xl border border-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 px-4 py-12 sm:px-6 lg:px-8">
 
+      <div className="w-full max-w-md space-y-6 rounded-2xl border border-gray-100 bg-white p-8 shadow-xl">
+
+        {/* Heading */}
         <div>
           <h2 className="mt-2 text-center text-3xl font-extrabold tracking-tight text-gray-900">
             Registration Page
@@ -82,75 +80,84 @@ const response = await axios.post(
           </p>
         </div>
 
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-          <div className="space-y-4">
+        {/* Registration Form */}
+        <form
+          className="mt-6 space-y-4"
+          onSubmit={handleSubmit}
+          autoComplete="off"
+        >
 
-            {/* Username */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Username
-              </label>
+          {/* Username */}
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Username
+            </label>
 
-              <input
-                type="text"
-                required
-                minLength={3}
-                className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Enter your username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-            </div>
+            <input
+              type="text"
+              name="signup_username"
+              autoComplete="off"
+              required
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Enter your username"
+              className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+            />
+          </div>
 
-            {/* Email */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Email Address
-              </label>
+          {/* Email */}
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Email Address
+            </label>
 
-              <input
-                type="email"
-                required
-                className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="name@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
+            <input
+              type="email"
+              name="signup_email"
+              autoComplete="off"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="name@example.com"
+              className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+            />
+          </div>
 
-            {/* Password */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Password
-              </label>
+          {/* Password */}
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Password
+            </label>
 
-              <input
-                type="password"
-                required
-                minLength={6}
-                className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </div>
+            <input
+              type="password"
+              name="signup_password"
+              autoComplete="new-password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              className="relative block w-full appearance-none rounded-lg border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+            />
+          </div>
 
-            {/* Role */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Select Role
-              </label>
+          {/* Role */}
+          <div>
+            <label className="mb-1 block text-sm font-medium text-gray-700">
+              Select Role
+            </label>
 
-              <select
-                className="relative block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-              >
-                <option value="user">user</option>
-                <option value="owner">owner</option>
-              </select>
-            </div>
-
+            <select
+              name="signup_role"
+              autoComplete="off"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="relative block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 sm:text-sm"
+            >
+              <option value="user">user</option>
+              <option value="owner">owner</option>
+            </select>
           </div>
 
           {/* Submit Button */}
@@ -158,19 +165,21 @@ const response = await axios.post(
             <button
               type="submit"
               disabled={loading}
-              className="group relative flex w-full justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors duration-200"
+              className="flex w-full justify-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-indigo-400"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
           </div>
+
         </form>
 
         {/* Login Link */}
-        <p className="text-center mt-4 text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-gray-600">
           Already have an account?{" "}
+
           <Link
             to="/"
-            className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors"
+            className="font-medium text-indigo-600 transition-colors hover:text-indigo-500"
           >
             Login
           </Link>
