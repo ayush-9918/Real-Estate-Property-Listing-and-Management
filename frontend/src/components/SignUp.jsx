@@ -26,15 +26,14 @@ function SignUp() {
 
       console.log("Submitting registration...");
 
-      const response = await axios.post(
-        `${API_URL}/api/auth/register`,
-        {
-          username,
-          email,
-          password,
-          role,
-        }
-      );
+   
+
+
+const response = await axios.post(
+  `${API_URL}/api/auth/register`,
+  { username, email, password, role }
+);
+      
 
       console.log("Server Response:", response.data);
 
