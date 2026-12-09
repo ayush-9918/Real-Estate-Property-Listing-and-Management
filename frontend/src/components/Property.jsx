@@ -10,7 +10,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { jwtDecode } from 'jwt-decode';
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:3000";
+  import.meta.env.VITE_API_URL ;
 
 export default function Property() {
   const navigate = useNavigate();

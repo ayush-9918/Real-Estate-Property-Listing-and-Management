@@ -14,7 +14,7 @@ function SignUp() {
      console.log("Submitting form data:", { username, email, password, role });
 
      try {
-       const response = await axios.post('http://localhost:3000/api/auth/register', {
+       const response = await axios.post('${import.meta.env.VITE_API_URL}/api/auth/register', {
          username: username,
          email: email,
          password: password,

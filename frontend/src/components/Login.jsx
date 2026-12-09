@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react"; // 1. यहाँ useEffect
 import { Link, useNavigate } from 'react-router-dom'; 
 
 // API URL को एनवायरनमेंट वेरिएबल के साथ डायनामिक बनाया
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+const API_BASE_URL = import.meta.env.VITE_API_URL ;
 
 function Login() {
    const [login, setLogin] = useState('');

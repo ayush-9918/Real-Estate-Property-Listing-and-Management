@@ -32,7 +32,7 @@ function DetailedPost() {
       const token = localStorage.getItem('token');
 
       const response = await axios.get(
-        `http://localhost:3000/api/user/detailProperty/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/user/detailProperty/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

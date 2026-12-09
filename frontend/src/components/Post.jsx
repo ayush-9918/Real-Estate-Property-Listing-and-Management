@@ -231,7 +231,7 @@ function Post() {
       }
 
       const response = await axios.post(
-        `http://localhost:3000/api/property/property`,
+        `${import.meta.env.VITE_API_URL}api/property/property`,
         formData,
         {
           headers: {
